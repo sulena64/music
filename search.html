@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="style.css">
+     <script src="https://kit.fontawesome.com/f90c2a9608.js" crossorigin="anonymous"></script>
+  <title>Music Player</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      color:alic;
+      padding: 30px;
+    }
+    h2{
+        color: aliceblue;
+    }
+    input {
+      padding: 12px;
+      width: 60%;
+      max-width: 400px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      max-width: 500px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    li {
+      background: #fff;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    li:hover {
+      background-color: #f0f0f0;
+    }
+
+    audio {
+      margin-top: 30px;
+      width: 100%;
+      max-width: 500px;
+    }
+  </style>
+</head>
+<body>
+     <header>
+    <h1>🎵 GrooveBeat</h1>
+    <nav>
+      <a href="index.html"><i class="fa-solid fa-house"></i>Home</a>
+      <a href="artist.html">Artists</a>
+      <a href="playlist.html"><i class="fa-solid fa-music"></i>Playlists</a>
+      <a href="search.html">search<i class="fa-solid fa-magnifying-glass"></i></a>
+      <a href="profile.html"><i class="fa-solid fa-user"></i>Profile</a>
+      
+    </nav>
+  </header>
+  <h2>🎧 Music Search & Player</h2>
+
+  <input type="text" id="searchInput" placeholder="Search songs...">
+
+  <ul id="songList">
+    <li data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">Blinding Lights - The Weeknd</li>
+    <li data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">Shape of You - Ed Sheeran</li>
+    <li data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3">Levitating - Dua Lipa</li>
+    <li data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3">Senorita - Shawn Mendes</li>
+  </ul>
+
+  <audio id="audioPlayer" controls>
+    <source src="" type="audio/mp3">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script src="script.js">
+ 
+    const searchInput = document.getElementById("searchInput");
+    const songList = document.querySelectorAll("#songList li");
+    const audioPlayer = document.getElementById("audioPlayer");
+
+    // Filter songs
+    searchInput.addEventListener("keyup", function () {
+      const query = this.value.toLowerCase();
+      songList.forEach(song => {
+        if (song.textContent.toLowerCase().includes(query)) {
+          song.style.display = "block";
+        } else {
+          song.style.display = "none";
+        }
+      });
+    });
+
+    // Play song on click
+    songList.forEach(song => {
+      song.addEventListener("click", function () {
+        const songUrl = this.getAttribute("data-src");
+        audioPlayer.src = songUrl;
+        audioPlayer.play();
+      });
+    });
+  </script>
+
+</body>
+</html>

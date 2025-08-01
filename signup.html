@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: #f4f4f4;
+  display: flex;
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  display: flex;
+  width: 80%;
+  max-width: 1000px;
+  background-color: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.left-panel {
+  flex: 1;
+  padding: 40px;
+}
+
+.left-panel h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  padding: 12px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.google-btn:hover {
+  background-color: #f2f2f2;
+}
+
+input[type="email"],
+input[type="password"] {
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+button.login {
+  padding: 12px;
+  background-color: #3578e5;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+button.login:hover {
+  background-color: #2b65c3;
+}
+
+.right-panel {
+  flex: 1;
+  background: #f7f0fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.right-panel img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+  <div class="left-panel">
+    <h2>WELCOME BACK</h2>
+    <button class="google-btn" id="googleLogin">Log in with Google</button>
+    <form id="loginForm"action="index.html">
+      <input type="email" id="email" placeholder="Your Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <label>
+        <input type="checkbox" id="keepLoggedIn" /> Keep me logged in
+      </label>
+      <button type="submit" class="login">Log In</button>
+    </form>
+  </div>
+  <div class="right-panel">
+    <img src="s2.jpeg" alt="Girl with headphones" width="100%" height="500%" />
+  </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const loginForm = document.getElementById('loginForm');
+
+  loginForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const keepLoggedIn = document.getElementById('keepLoggedIn').checked;
+
+    if (!email || !password) {
+      alert("Please enter your email and password.");
+      return;
+    }
+
+    // Example login validation (static)
+    if (email === "user@example.com" && password === "123456") {
+    //   alert("Login successful!");
+    //   loginForm.reset();
+    window.location.href="index.html";
+    } else {
+      alert("Incorrect email or password.");
+    }
+  });
+
+  document.getElementById('googleLogin').addEventListener('click', () => {
+    alert("Google login will be integrated here.");
+  });
+});
+</script>
+</body>
+</html>

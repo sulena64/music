@@ -1,0 +1,62 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-image:url(ee.jpg);
+  background-size:cover;
+  margin: 0;
+  padding: 0;
+}
+h1{
+    color: white;
+}
+header {
+  background: #222;
+  color:black;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+i{
+    padding: 8px;
+    cursor: pointer;
+}
+header h1{
+    color: rgb(184, 182, 221);
+}
+nav a {
+  color: white;
+  margin: 0 1rem;
+  text-decoration: none;
+}
+
+#search {
+  padding: 5px;
+}
+
+.song-grid, .artist-list, main {
+  display: flex;
+  gap:10px;
+  flex-wrap: wrap;
+  padding: 1rem;
+}
+
+.song, .artist, .playlist {
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.signup-container {
+  max-width: 400px;
+  margin: 50px auto;
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+}
+
+.signup-container input, .signup-container button {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}

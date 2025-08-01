@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Artist Page - Music Web</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f6f6f6;
+  text-align: center;
+}
+
+.artist-header {
+  background: linear-gradient(to right, #ff4b2b, #ff416c);
+  color: white;
+  padding: 40px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.artist-photo {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.artist-info h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.search-bar {
+  margin: 30px auto 10px;
+}
+
+.search-bar input {
+  padding: 12px;
+  font-size: 16px;
+  width: 90%;
+  max-width: 500px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.song-list {
+  list-style: none;
+  padding: 0;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.song-list li {
+  background: #fff;
+  margin: 10px 0;
+  padding: 15px 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.song-list li:hover {
+  background: #f0f0f0;
+}
+
+.song-list button {
+  background-color: #ff416c;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎵 GrooveBeat</h1>
+    <nav>
+      <a href="index.html"><i class="fa-solid fa-house"></i>Home</a>
+      <a href="artist.html">Artists</a>
+      <a href="playlist.html"><i class="fa-solid fa-music"></i>Playlists</a>
+      <a href="search.html">search<i class="fa-solid fa-magnifying-glass"></i></a>
+      <a href="profile.html"><i class="fa-solid fa-user"></i>Profile</a>
+      
+    </nav>
+  </header>
+  <div class="artist-header">
+    <img src="t1.jpeg" alt="Artist Photo" class="artist-photo">
+    <div class="artist-info">
+      <h1>Arijit Singh</h1>
+      <p>Bollywood and bangoli singer famous for his loving voice </p>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search songs..." />
+  </div>
+
+  <ul id="songList" class="song-list">
+    <li data-src="https://youtu.be/cUmUOb7j3dc?si=MSyasx1Vzg_CjXbi">
+      <span>Dhun</span>
+      <button onclick="playSong(this)">▶️</button>
+    </li>
+    <li data-src="https://youtu.be/CKJA9blyMUg?si=3-2IDcZ2n64Igqak">
+      <span>Tu hai to mai hun</span>
+      <button onclick="playSong(this)">▶️</button>
+    </li>
+    <li data-src="https://youtu.be/6d5SS0gS5bU?si=cQ2zyB7fPCxq7Spj">
+      <span>Tainu kabar nai</span>
+      <button onclick="playSong(this)">▶️</button>
+    </li>
+    <li data-src="https://youtu.be/KUpwupYj_tY?si=tUc4d9O7_BgvCdiv">
+      <span>Tere Hawale </span>
+      <button onclick="playSong(this)">▶️</button>
+    </li>
+  </ul>
+
+  <audio id="audioPlayer" controls style="margin-top: 30px; width: 100%; max-width: 500px;"></audio>
+
+  <script src="script.js">
+    function playSong(button) {
+  const li = button.parentElement;
+  const songUrl = li.getAttribute('data-src');
+  const player = document.getElementById('audioPlayer');
+  player.src = songUrl;
+  player.play();
+}
+
+document.getElementById('searchInput').addEventListener('input', function () {
+  const filter = this.value.toLowerCase();
+  const songs = document.querySelectorAll('#songList li');
+
+  songs.forEach(song => {
+    const text = song.textContent.toLowerCase();
+    song.style.display = text.includes(filter) ? 'flex' : 'none';
+  });
+});
+
+  </script>
+</body>
+</html>
