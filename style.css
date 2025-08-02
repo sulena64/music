@@ -23,6 +23,10 @@ i{
 header h1{
     color: rgb(184, 182, 221);
 }
+a{
+  text-decoration: none;
+  color: white;
+}
 nav a {
   color: white;
   margin: 0 1rem;
@@ -41,7 +45,8 @@ nav a {
 }
 
 .song, .artist, .playlist {
-  background: white;
+  /* background: rgb(19, 18, 18); */
+  color: white;
   padding: 1rem;
   border-radius: 8px;
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
